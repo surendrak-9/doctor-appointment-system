@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Appointment Letter - Doctor Appointment System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Header with logo and navigation -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="dhanvanthari_logo.png" alt="Dhanvanthari Logo" class="logo">
+                <h1 class="site-title">Dhanvanthari <span>Health Care</span></h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="user_dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li class="nav-item"><a href="/user/logout" class="nav-link">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Appointment Letter</h1>
+            
+            <div id="appointment-details">
+                <!-- Appointment details will be loaded here by JavaScript -->
+                <p>Loading appointment details...</p>
+                <!-- Fallback content in case JavaScript fails -->
+                <div class="fallback-content" style="display: none;">
+                    <div class="important-notice">
+                        <h4>Important Notice</h4>
+                        <p>Please arrive 10 minutes before your scheduled appointment time.</p>
+                        <p>Bring this letter and your ID for verification.</p>
+                        <p><a href="https://maps.app.goo.gl/fyA1h9V7Noy6E8H66" target="_blank" class="btn nav-link-btn">Get Hospital Directions</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <a href="#" id="download-pdf" class="btn">Download as PDF</a>
+                <a href="user_dashboard.html" class="btn">Back to Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Get appointment ID from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const appointmentId = urlParams.get('id');
+        
+        // Show fallback content after 5 seconds if appointment details haven't loaded
+        const fallbackTimeout = setTimeout(() => {
+            const fallbackContent = document.querySelector('.fallback-content');
+            if (fallbackContent) {
+                fallbackContent.style.display = 'block';
+                // Hide loading message
+                const loadingMessage = document.querySelector('#appointment-details > p');
+                if (loadingMessage) {
+                    loadingMessage.style.display = 'none';
+                }
+            }
+        }, 5000);
+        
+        if (appointmentId) {
+            // Fetch appointment details
+            fetch(`/user/appointments/${appointmentId}`)
+                .then(response => response.json())
+                .then(appointment => {
+                    // Clear the fallback timeout since we successfully loaded the appointment
+                    clearTimeout(fallbackTimeout);
+                    
+                    if (appointment.error) {
+                        document.getElementById('appointment-details').innerHTML = 
+                            `<p>Error loading appointment: ${appointment.message}</p>`;
+                        return;
+                    }
+                    
+                    // Update the download PDF link
+                    document.getElementById('download-pdf').href = 
+                        `/user/appointments/${appointmentId}/download`;
+                    
+                    // Display appointment details
+                    document.getElementById('appointment-details').innerHTML = `
+                        <div class="appointment-letter-container">
+                            <div class="letter-header">
+                                <h2>Dhanvanthari Health Care</h2>
+                                <p>123 Health St, Wellness City, Country</p>
+                                <hr>
+                            </div>
+                            
+                            <div class="letter-title">
+                                <h3>APPOINTMENT LETTER</h3>
+                            </div>
+                            
+                            <div class="appointment-details">
+                                <table>
+                                    <tr>
+                                        <th>Appointment ID:</th>
+                                        <td>${appointment.id}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Patient Name:</th>
+                                        <td>${appointment.user}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Doctor:</th>
+                                        <td>${appointment.doctor_name || 'Unknown'}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Specialty:</th>
+                                        <td>${appointment.doctor_specialty || 'Unknown'}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Date:</th>
+                                        <td>${appointment.date}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Time:</th>
+                                        <td>${appointment.time}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Reason:</th>
+                                        <td>${appointment.reason}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            
+                            <div class="important-notice">
+                                <h4>Important Notice</h4>
+                                <p>Please arrive 10 minutes before your scheduled appointment time.</p>
+                                <p>Bring this letter and your ID for verification.</p>
+                                <p><a href="https://maps.app.goo.gl/fyA1h9V7Noy6E8H66" target="_blank" class="btn nav-link-btn">Get Hospital Directions</a></p>
+                            </div>
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    // Clear the fallback timeout since we're handling the error
+                    clearTimeout(fallbackTimeout);
+                    document.getElementById('appointment-details').innerHTML = 
+                        `<p>Error loading appointment: ${error.message}</p>`;
+                });
+        } else {
+            // Clear the fallback timeout since there's no appointment ID
+            clearTimeout(fallbackTimeout);
+            document.getElementById('appointment-details').innerHTML = 
+                '<p>No appointment ID provided.</p>';
+        }
+    </script>
+</body>
+</html>

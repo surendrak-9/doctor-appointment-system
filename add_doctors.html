@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Doctor - Doctor Appointment System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="add-doctors-page">
+    <div class="container">
+        <h1>Add Doctor</h1>
+        <div id="message"></div>
+        <form action="/admin/doctors" method="POST" class="login-form">
+            <label for="doctor-name">Name</label>
+            <input type="text" id="doctor-name" name="name" required />
+
+            <label for="doctor-specialty">Specialty</label>
+            <input type="text" id="doctor-specialty" name="specialty" required />
+
+            <label for="doctor-contact">Contact Info</label>
+            <input type="text" id="doctor-contact" name="contact" required />
+
+            <button type="submit" class="btn">Add Doctor</button>
+        </form>
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="admin_doctors.html">Back to Doctors</a></li>
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="admin_login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+    <script>
+        // Add success message handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            const messageDiv = document.getElementById('message');
+            
+            form.addEventListener('submit', function() {
+                setTimeout(() => {
+                    messageDiv.innerHTML = '<p style="color: green;">Doctor added successfully!</p>';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

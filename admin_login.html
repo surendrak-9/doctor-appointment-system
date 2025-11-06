@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login - Doctor Appointment System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-login-page">
+    <!-- Header with logo and navigation -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="dhanvanthari_logo.png" alt="Dhanvanthari Logo" class="logo">
+                <h1 class="site-title">Dhanvanthari <span>Health Care</span></h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="admin_login.html" class="nav-link">Admin Login</a></li>
+                    <li class="nav-item"><a href="user_login.html" class="nav-link">User Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h2>Admin Login</h2>
+            <form action="/admin/login" method="POST" class="login-form">
+                <label for="admin-username">Username</label>
+                <input type="text" id="admin-username" name="username" required />
+
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" name="password" required />
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <div class="register-section">
+                <p>Don't have an account?</p>
+                <a href="admin_register.html" class="btn register-btn">Register</a>
+            </div>
+            <a href="index.html" class="back-link">Back to Home</a>
+        </div>
+    </main>
+</body>
+</html>

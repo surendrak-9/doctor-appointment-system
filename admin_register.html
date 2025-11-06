@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Registration - Doctor Appointment System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-register-page">
+    <div class="container">
+        <h2>Admin Registration</h2>
+        <form action="/admin/register" method="POST" class="login-form" id="admin-register-form">
+            <label for="admin-username">Username</label>
+            <input type="text" id="admin-username" name="username" required />
+
+            <label for="admin-email">Email</label>
+            <input type="email" id="admin-email" name="email" required />
+
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" name="password" required />
+
+            <label for="admin-password-confirm">Confirm Password</label>
+            <input type="password" id="admin-password-confirm" name="password_confirm" required />
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+        <div id="message"></div>
+        <a href="admin_login.html" class="back-link">Back to Admin Login</a>
+
+        <script>
+            const form = document.getElementById('admin-register-form');
+            const messageDiv = document.getElementById('message');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const formData = new FormData(form);
+                const data = {};
+                formData.forEach((value, key) => {
+                    data[key] = value;
+                });
+
+                try {
+                    const response = await fetch('/admin/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+                    if (response.ok) {
+                        messageDiv.style.color = 'green';
+                        messageDiv.textContent = result.message;
+                        form.reset();
+                    } else {
+                        messageDiv.style.color = 'red';
+                        messageDiv.textContent = result.message || 'Registration failed';
+                    }
+                } catch (error) {
+                    messageDiv.style.color = 'red';
+                    messageDiv.textContent = 'Error: ' + error.message;
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

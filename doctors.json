@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "DR. bhaskar murthy  mbbs",
+    "specialty": "dermatoligist",
+    "contact": "9421297653"
+  },
+  {
+    "id": 2,
+    "name": "Dr.thomas ",
+    "specialty": "cardiologist",
+    "contact": "9421297653"
+  },
+  {
+    "id": 3,
+    "name": "pinky mbbs ",
+    "specialty": "cardiologist",
+    "contact": "9347117929"
+  },
+  {
+    "id": 4,
+    "name": "sri",
+    "specialty": "nerologist",
+    "contact": "9347117929"
+  }
+]

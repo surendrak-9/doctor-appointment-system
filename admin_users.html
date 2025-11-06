@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage Users - Doctor Appointment System</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+        async function fetchUsers() {
+            try {
+                const response = await fetch('/api/users');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch users');
+                }
+                const users = await response.json();
+                const usersTable = document.getElementById('users-table-body');
+                usersTable.innerHTML = '';
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td><button onclick="deleteUser('${user.username}')">Delete</button></td>
+                    `;
+                    usersTable.appendChild(row);
+                });
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function deleteUser(username) {
+            if (!confirm(`Are you sure you want to delete user ${username}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/admin/users/${username}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Failed to delete user');
+                }
+
+                // Refresh the user list
+                fetchUsers();
+                alert('User deleted successfully');
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        window.onload = () => {
+            fetchUsers();
+        };
+    </script>
+</head>
+<body class="admin-users-page">
+    <div class="container">
+        <h1>Manage Users</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="users-table-body">
+                <!-- User rows will be populated here -->
+            </tbody>
+        </table>
+        <a href="admin_dashboard.html">Back to Dashboard</a>
+    </div>
+</body>
+</html>
